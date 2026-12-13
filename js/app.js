@@ -115,11 +115,11 @@
   function newOnes() { return P.filter(function (p) { return p.isNew; }); }
 
   function home() {
-    var acc = [['tweed-bag', 1], ['tweed-purse', 2], ['designers-clutch-lmk', 3], ['designers-purse', 4]];
+    var acc = [['shopper-bag', 1], ['custom-brown-velvet-bag', 2], ['patchwork-clutch', 3], ['crafted-tweed-purse', 4]];
     return '<section class="hero"><img src="' + IMG + 'hero.jpg" alt="Tweed cap in the CURLEWA workshop"><h1>EVERY HAT TELLS STORY</h1></section><div class="wrap">' +
       '<section class="sec"><h2 class="h20" style="margin-bottom:14px">Shop the Collection</h2><div class="cats">' +
-      '<a class="cat" href="#women"><img src="' + IMG + 'cat-women.jpg" alt=""><span><b>Women’s</b><i>Explore</i></span></a>' +
-      '<a class="cat" href="#men"><img src="' + IMG + 'cat-men.jpg" alt=""><span><b>Men’s</b><i>Explore</i></span></a></div></section>' +
+      '<a class="cat" href="#women"><img src="' + IMG + 'cat-women.jpg" alt=""><span><b>Women</b><i>Explore</i></span></a>' +
+      '<a class="cat" href="#men"><img src="' + IMG + 'cat-men.jpg" alt=""><span><b>Men</b><i>Explore</i></span></a></div></section>' +
       '<section class="sec"><div class="rowhead"><h2 class="h20">New Arrivals</h2><a href="#new-arrivals">View all</a></div><div class="grid4">' +
       newOnes().map(function (p) { return card(p, { img: 'na' + NEW_IMG[p.id] + '.jpg', more: false }); }).join('') + '</div></section>' +
       '<section class="sec"><div class="rowhead"><h2 class="h20">Accessories</h2><a href="#accessories">View all</a></div><div class="grid4">' +

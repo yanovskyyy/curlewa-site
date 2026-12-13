@@ -72,19 +72,19 @@ window.SITE = {
       details: { Name: 'Ladies Pilot-hat', Outer: '100% wool', Lining: '98% viscose, 2% elastin', Sizes: 'S–M available' } }),
 
     // ---------- Accessories ----------
-    { id: 'designers-purse', type: 'Purses & clutches', kind: 'acc', name: 'Designers purse', price: 40, col: 'accessories', card: 'acc1.jpg', imgs: ['dp40-1.jpg', 'dp40-2.jpg'],
-      sub: 'Tweed, with a golden clasp', desc: ["A little tweed purse on a golden clutch frame, finished with an Irish cross badge. A small pocket inside keeps coins and cards in order. A lovely gift, if you can part with it."], dim: '14 x 9 cm',
-      details: { Name: 'Designers purse', Fabric: 'Tweed', Frame: 'Golden look clutch frame', Inside: 'Small pocket' } },
-    { id: 'tweed-bag', type: 'Bags', kind: 'acc', name: 'Tweed Bag', title: 'Tweed bag', price: 40, col: 'accessories', card: 'acc2.jpg', imgs: ['bag-1.jpg'],
-      sub: 'A shopper with room for life', desc: ["An XL shopper, made by hand. Room for the market, the weekend and everything in between, and far better looking than anything you would be handed at a till."], dim: null,
-      details: { Name: 'Tweed bag', Type: 'Shopper bag, XL size' } },
-    { id: 'tweed-purse', type: 'Bags', kind: 'acc', name: 'Tweed Purse', price: 220, col: 'accessories', card: 'acc3.jpg', imgs: ['tpurse-1.jpg', 'tpurse-2.jpg'],
-      sub: 'One of one, crafted by hand', desc: ["A generous handle bag, uniquely crafted, so there is only one. Soft, roomy and full of character, it carries everything and matches nothing else in the room."], dim: '32 x 28 cm',
-      details: { Name: 'Tweed Purse', Type: 'Handle bag, big size' } },
-    { id: 'designers-clutch-lmk', type: 'Purses & clutches', kind: 'acc', name: 'Designers purse', price: 250, col: 'accessories', card: 'acc4.jpg',
+    { id: 'crafted-tweed-purse', type: 'Purses & clutches', kind: 'acc', name: 'Crafted tweed purse', price: 40, col: 'accessories', card: 'acc1.jpg', imgs: ['dp40-1.jpg', 'dp40-2.jpg'],
+      sub: 'Tweed, with a golden clasp', desc: ["A tweed purse, crafted by hand. The golden look frame carries an Irish cross badge on a short chain.", "A small pocket inside keeps coins and cards."], dim: '15 x 10 x 5 cm',
+      details: { Name: 'Crafted tweed purse', Material: '100% wool', Lining: '100% cotton' } },
+    { id: 'shopper-bag', type: 'Bags', kind: 'acc', name: 'Shopper bag', price: 85, col: 'accessories', card: 'acc2.jpg', imgs: ['bag-1.jpg'],
+      sub: 'Extra large, for shopping and travel', desc: ["An extra large size bag.", "It suits shopping and travel as well."], dim: null,
+      details: { Name: 'Shopper bag', Type: 'Extra large size bag' } },
+    { id: 'custom-brown-velvet-bag', type: 'Custom bags', kind: 'acc', name: 'Custom brown velvet bag', price: 90, col: 'accessories', card: 'acc3.jpg', imgs: ['tpurse-1.jpg', 'tpurse-2.jpg'],
+      sub: 'Custom bags', desc: ["Custom bags are a sustainable way to make textile bags. They combine different types of fabrics: tweed, denim, velvet and vintage fabrics, with a hand made print.", "Each bag is unique and comfy."], dim: '32 x 28 cm',
+      details: { Name: 'Custom brown velvet bag', Type: 'Shoulder strap bag' } },
+    { id: 'patchwork-clutch', type: 'Purses & clutches', kind: 'acc', name: 'Patchwork clutch', price: 250, col: 'accessories', card: 'acc4.jpg',
       imgs: ['dp250-1.jpg', 'dp250-2.jpg', 'dp250-3.jpg', 'dp250-4.jpg'],
-      sub: 'Patchwork clutch with rhinestones', desc: ["A patchwork clutch in Donegal tweed, embroidered by hand with rhinestones. Uniquely crafted, and the kind of piece people ask you about."], dim: '36 x 23 cm',
-      details: { Name: 'Designers purse', Technique: 'Patchwork', Fabric: 'Donegal tweed', Decor: 'Rhinestones embroidery' } },
+      sub: 'One of a kind, in pure wool', desc: ["A patchwork clutch in pure wool. Uniquely crafted, and the kind of piece people ask you about."], dim: '36 x 23 x 15 cm',
+      details: { Name: 'Patchwork clutch', Material: '100% wool', Technique: 'Patchwork' } },
     { id: 'tweed-brooch', type: 'Brooches', kind: 'acc', name: 'Tweed Brooch', price: null, col: 'accessories', card: 'acc5.jpg', imgs: ['acc5.jpg'],
       sub: 'A small touch of tweed', desc: ["A handmade tweed brooch. Pin it to a lapel, a scarf or a hat: a small detail that finishes the look."], dim: null, details: { Name: 'Tweed Brooch' } }
   ];
@@ -92,7 +92,7 @@ window.SITE = {
 
   /* Filter menu: the order of product types, and types that are planned but have no products yet (shown as "soon"). */
   window.TYPES = {
-    order: ['Flat caps', 'Newsboy & bakerboy caps', 'Caps', 'Fisherman hats', 'Hats', 'Animal collection', 'Headbands', 'Sauna hats', 'Smoking hats', 'Bags', 'Purses & clutches', 'Brooches'],
+    order: ['Flat caps', 'Newsboy & bakerboy caps', 'Caps', 'Fisherman hats', 'Hats', 'Animal collection', 'Headbands', 'Sauna hats', 'Smoking hats', 'Bags', 'Custom bags', 'Purses & clutches', 'Brooches'],
     soon: { 'men/Hats': ['Sauna hats', 'Smoking hats'], 'women/Hats': ['Sauna hats'] }
   };
 

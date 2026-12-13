@@ -225,7 +225,7 @@ h1,h2,h3,p{margin:0}
 .acts button,.acts a{height:52px;border-radius:5px;font-size:14px;display:flex;align-items:center;justify-content:center}
 .acts .pri{background:#111;color:#fff;font-weight:600;border:1px solid #111}
 .acts .sec2{background:#fff;border:1px solid var(--line2);font-weight:500}
-.deliv{font-size:12px;line-height:20px;color:var(--muted);margin-top:8px}
+.deliv{font-size:13px;line-height:20px;font-weight:700;color:var(--ink);margin-top:12px}
 .pinfo{padding:0 12px;margin-top:18px}
 .pinfo h2{font-size:20px;line-height:28px;font-weight:700;margin-top:16px}
 .dtable{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
