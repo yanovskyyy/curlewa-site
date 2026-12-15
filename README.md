@@ -1,6 +1,6 @@
 # CURLEWA — Custom Irish Hats
 
-Static website for the CURLEWA handmade hat brand (Instagram @slanaline). No build step: plain HTML, CSS and JavaScript.
+Static website for the CURLEWA handmade hat brand. No build step: plain HTML, CSS and JavaScript.
 
 - `index.html` — page shell
 - `css/style.css` — styles
