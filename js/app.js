@@ -313,13 +313,12 @@
 
   var prefill = null;
   var PLACE = S.place;
-  /* a new iframe is created for each view: changing src on the old one would add steps to the browser Back button */
-  function showMap(view) {
+  function showMap() {
     var box = $('#vframe'), fr = document.createElement('iframe');
     box.innerHTML = '<p>The map did not load here.<br><a href="' + PLACE.link + '" target="_blank" rel="noopener">Open it in Google Maps</a></p>';
-    fr.title = view === 'street' ? 'Street View near ' + PLACE.name + ', Limerick' : 'Map: CURLEWA at ' + PLACE.name + ', Limerick';
+    fr.title = 'Map: CURLEWA at ' + PLACE.name + ', Limerick';
     fr.loading = 'lazy'; fr.allowFullscreen = true; fr.referrerPolicy = 'strict-origin-when-cross-origin';
-    fr.src = PLACE[view];
+    fr.src = PLACE.map;
     box.appendChild(fr);
   }
   /* where a host page forbids embeds (e.g. a preview), remove the empty frame so the link under it shows */
@@ -338,7 +337,7 @@
       '<section class="visit" id="visit"><div class="vinfo"><h2 class="t24">Find us in Limerick</h2><p class="addr"><b>' + esc(PLACE.name) + '</b>' + PLACE.address.map(function (l) { return '<br>' + esc(l); }).join('') + '</p>' +
       '<dl class="hours">' + PLACE.hours.map(function (h) { return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<a class="btn dark" href="' + PLACE.directions + '" target="_blank" rel="noopener">Get directions</a></div>' +
-      '<div class="vmap"><div class="vtabs" role="group" aria-label="Map view"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="street" aria-pressed="false">Street View</button></div><div class="vframe" id="vframe"></div></div></section>' +
+      '<div class="vmap"><div class="vframe" id="vframe"></div></div></section>' +
       '<div class="contact" id="write"><div class="info"><h2 class="t24">Send a message</h2>' +
       '<div class="notes"><div><h3>Planning a custom piece?</h3><p class="p14">Tell us what you would like to make, the fabrics or colours you have in mind and when you need it. A little detail is a helpful starting point.</p></div>' +
       '<div><h3>About an existing order?</h3><p class="p14">Please include your order number in the message so we can understand your enquiry.</p></div></div></div>' +
@@ -348,14 +347,7 @@
       '<label class="full">Message *<textarea name="message" required placeholder="How can we help?"></textarea><small style="display:block;margin-top:18px">Please do not include card or payment details.</small></label>' +
       '<div class="full"><button class="btn dark" type="submit">SEND MESSAGE</button><small style="display:block;margin-top:25px">* Required fields</small></div><div class="full" id="cout" role="status"></div></form></div></div</div>';
     var f = $('#cform');
-    showMap('map');
-    $$('.vtabs button').forEach(function (b) {
-      b.onclick = function () {
-        if (b.getAttribute('aria-pressed') === 'true') return;
-        $$('.vtabs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        showMap(b.dataset.view);
-      };
-    });
+    showMap();
     if (prefill) { f.topic.value = prefill.topic; f.message.value = prefill.message; prefill = null; setTimeout(function () { $('#write').scrollIntoView({ block: 'start' }); }, 60); }
     f.topic.classList.toggle('ph', !f.topic.value); f.topic.onchange = function () { this.classList.toggle('ph', !this.value); };
     f.onsubmit = function (e) {

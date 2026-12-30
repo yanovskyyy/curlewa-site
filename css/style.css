@@ -292,10 +292,6 @@ h1,h2,h3,p{margin:0}
 .hours dt{color:var(--body)}.hours dd{margin:0;font-weight:500}
 .vinfo .btn{border-radius:3px;height:48px;letter-spacing:0;margin-top:auto;min-width:218px}
 .vmap{display:flex;flex-direction:column;min-width:0}
-.vtabs{display:flex;gap:28px;padding:0 24px;border-left:1px solid #ece7df}
-.vtabs button{height:54px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent}
-.vtabs button[aria-pressed=true]{color:#111;border-color:#111}
-.vtabs button:hover{color:#111}
 .vframe{position:relative;flex:1;height:400px;min-height:400px;background:#ece7df;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:24px}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#ece7df}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:26px 25px;margin-top:28px}
@@ -434,6 +430,5 @@ h1,h2,h3,p{margin:0}
   .ways>div{grid-template-columns:96px minmax(0,1fr)}
   .visit{grid-template-columns:minmax(0,1fr);margin:28px 0 0}
   .vinfo{padding:28px 20px 24px}.hours{margin:20px 0 24px;padding-top:16px}.vinfo .btn{width:100%}
-  .vtabs{padding:0 20px;border-left:0;border-top:1px solid #ece7df}
   .vframe{height:340px;min-height:340px}
 }
