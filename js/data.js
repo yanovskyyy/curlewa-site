@@ -2,8 +2,17 @@
 window.SITE = {
   brand: 'CURLEWA',
   instagram: 'https://www.instagram.com/slanaline/',
-  phone: '+353 08 000 000',          // placeholder from the design — replace with the real number
-  email: 'curliewa@info.com',        // placeholder from the design — replace with the real address
+  phone: '',                         // e.g. '+353 85 123 4567'. Empty = the phone line is not shown on the Contact page
+  email: 'curlewa.ie@gmail.com',
+  place: {
+    name: 'The Milk Market',
+    address: ['Cornmarket Row, Irishtown', 'Limerick, Ireland'],
+    hours: [['Sunday', '10:00 – 14:00'], ['Monday', '10:00 – 14:00'], ['Tuesday – Saturday', 'Closed']],   // as on the Google Maps listing
+    link: 'https://maps.app.goo.gl/JiJqNqapsr9JQm4AA',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=CURLEWA%20Millinery%20headwear%20service%2C%20The%20Milk%20Market%2C%20Limerick',
+    map: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2400!2d-8.6222613!3d52.6636028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x485b5d000918dfef%3A0xe2b5813e371ee11d!2sCURLEWA%20Millinery%20headwear%20service!5e0!3m2!1sen!2sie!4v1798631726000!5m2!1sen!2sie',
+    street: 'https://www.google.com/maps/embed?pb=!4v1798631726000!6m8!1m7!1se-pL7OaG8UjokYJgkC-Ezg!2m2!1d52.6635123!2d-8.622481!3f92!4f3!5f0.7820865974627469'
+  },
   formEndpoint: '',                  // e.g. a Formspree URL. Empty = orders/messages are prepared for email / Instagram instead of being sent
   delivery: 'Ireland standard delivery · 2-5 working days'
 };
