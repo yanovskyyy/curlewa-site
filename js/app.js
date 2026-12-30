@@ -331,22 +331,22 @@
   function contact() {
     var topics = ['Product enquiry', 'Sizing', 'Custom order', 'Existing order', 'Delivery', 'Something else'];
     app.innerHTML = '<div class="wrap"><div class="intro" style="padding-top:12px"><p class="crumb"><a href="#home">Home</a> / Contact us</p><h1 style="margin-top:16px">Contact us</h1><p class="lead">Questions, custom ideas or a little help finding the right piece — get in touch.</p></div>' +
-      '<div class="contact"><div class="info"><h2 class="t24">Get in touch with Svitlana</h2><p class="p16">Have a question about a hat, your size or a custom order? Send a message and tell us a little about what you have in mind.</p>' +
+      '<div class="reach"><div><h2 class="t24">Get in touch with Svitlana</h2><p class="p16">Have a question about a hat, your size or a custom order? Send a message and tell us a little about what you have in mind.</p></div>' +
       '<dl class="ways"><div><dt>Email</dt><dd><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></dd></div>' +
       (S.phone ? '<div><dt>Phone</dt><dd><a href="tel:' + esc(S.phone.replace(/[^+\d]/g, '')) + '">' + esc(S.phone) + '</a></dd></div>' : '') +
-      '<div><dt>Instagram</dt><dd><a href="' + S.instagram + '" target="_blank" rel="noopener">@slanaline</a></dd></div>' +
-      '<div><dt>Find us</dt><dd><a href="#contact" data-tomap>' + esc(PLACE.name) + ', Limerick</a></dd></div></dl>' +
-      '<div class="notes"><div><h3>Planning a custom piece?</h3><p class="p14">Tell us what you would like to make, the fabrics or colours you have in mind and when you need it. A little detail is a helpful starting point.</p></div>' +
-      '<div><h3>About an existing order?</h3><p class="p14">Please include your order number in the message so we can understand your enquiry.</p></div></div></div>' +
-      '<div><h2 class="t24">Send a message</h2><form class="form" id="cform" novalidate>' +
-      '<label>Your name *<input name="name" required placeholder="Your name" autocomplete="name"></label><label>Email address *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>' +
-      '<label class="full">Topic<select name="topic" class="ph"><option value="">Select a topic</option>' + topics.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></label>' +
-      '<label class="full">Message *<textarea name="message" required placeholder="How can we help?"></textarea><small style="display:block;margin-top:18px">Please do not include card or payment details.</small></label>' +
-      '<div class="full"><button class="btn dark" type="submit">SEND MESSAGE</button><small style="display:block;margin-top:25px">* Required fields</small></div><div class="full" id="cout" role="status"></div></form></div></div>' +
+      '<div><dt>Instagram</dt><dd><a href="' + S.instagram + '" target="_blank" rel="noopener">@slanaline</a></dd></div></dl></div>' +
       '<section class="visit" id="visit"><div class="vinfo"><h2 class="t24">Find us in Limerick</h2><p class="addr"><b>' + esc(PLACE.name) + '</b>' + PLACE.address.map(function (l) { return '<br>' + esc(l); }).join('') + '</p>' +
       '<dl class="hours">' + PLACE.hours.map(function (h) { return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<a class="btn dark" href="' + PLACE.directions + '" target="_blank" rel="noopener">Get directions</a></div>' +
-      '<div class="vmap"><div class="vtabs" role="group" aria-label="Map view"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="street" aria-pressed="false">Street View</button></div><div class="vframe" id="vframe"></div></div></section></div>';
+      '<div class="vmap"><div class="vtabs" role="group" aria-label="Map view"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="street" aria-pressed="false">Street View</button></div><div class="vframe" id="vframe"></div></div></section>' +
+      '<div class="contact" id="write"><div class="info"><h2 class="t24">Send a message</h2>' +
+      '<div class="notes"><div><h3>Planning a custom piece?</h3><p class="p14">Tell us what you would like to make, the fabrics or colours you have in mind and when you need it. A little detail is a helpful starting point.</p></div>' +
+      '<div><h3>About an existing order?</h3><p class="p14">Please include your order number in the message so we can understand your enquiry.</p></div></div></div>' +
+      '<div><form class="form" id="cform" novalidate>' +
+      '<label>Your name *<input name="name" required placeholder="Your name" autocomplete="name"></label><label>Email address *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>' +
+      '<label class="full">Topic<select name="topic" class="ph"><option value="">Select a topic</option>' + topics.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></label>' +
+      '<label class="full">Message *<textarea name="message" required placeholder="How can we help?"></textarea><small style="display:block;margin-top:18px">Please do not include card or payment details.</small></label>' +
+      '<div class="full"><button class="btn dark" type="submit">SEND MESSAGE</button><small style="display:block;margin-top:25px">* Required fields</small></div><div class="full" id="cout" role="status"></div></form></div></div</div>';
     var f = $('#cform');
     showMap('map');
     $$('.vtabs button').forEach(function (b) {
@@ -356,8 +356,7 @@
         showMap(b.dataset.view);
       };
     });
-    $('[data-tomap]').onclick = function (e) { e.preventDefault(); $('#visit').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    if (prefill) { f.topic.value = prefill.topic; f.message.value = prefill.message; prefill = null; }
+    if (prefill) { f.topic.value = prefill.topic; f.message.value = prefill.message; prefill = null; setTimeout(function () { $('#write').scrollIntoView({ block: 'start' }); }, 60); }
     f.topic.classList.toggle('ph', !f.topic.value); f.topic.onchange = function () { this.classList.toggle('ph', !this.value); };
     f.onsubmit = function (e) {
       e.preventDefault();
