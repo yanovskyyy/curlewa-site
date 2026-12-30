@@ -130,12 +130,12 @@
       '<section class="sec"><div class="galhead"><p class="eye">blog, Follow @slanaline</p><h2>Hats Gallery</h2></div><div class="gal">' +
       [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<img loading="lazy" src="' + IMG + 'gal' + i + '.jpg" alt="CURLEWA hat worn by a client">'; }).join('') +
       '</div><a class="btn line galbtn" href="' + S.instagram + '" target="_blank" rel="noopener">Visit Instagram</a></section>' +
-      '<section class="who"><img class="wphoto" loading="lazy" src="' + IMG + 'about-maker.jpg" alt="Two people wearing CURLEWA tweed caps"><div class="wbody"><div class="hd"><img src="' + IMG + 'logo-dark.png" alt=""><h2>Who are we</h2></div><div class="wtext">' +
+      '<section class="who"><div class="hd"><img src="' + IMG + 'logo-dark.png" alt=""><h2>Who are we</h2></div><div class="wtext">' +
       '<p><b>CURLEWA</b> is owned by Svitlana; she is an independent milliner and textile artist. The brand’s products are for people who value quality and comfort.</p>' +
       '<p>Handmade hats, bags and textile accessories are designed to help you express your individuality with confidence and value traditions.</p>' +
       '<p>By choosing CURLEWA, you enjoy more than a beautiful accessory. Each handcrafted piece is made with attention to detail and from natural materials. Artist Svitlana is committed to sustainability.</p>' +
       '<p>Designed to be comfortable, timeless and versatile, CURLEWA creations become part of your personal story, from pieces to wear.</p>' +
-      '</div><div class="wend"><p><b>CURLEWA is about wearing something truly special.</b></p><a class="btn line" href="#about">Read our story</a></div></div></section></div>';
+      '<p class="last"><b>CURLEWA is about wearing something truly special.</b></p></div></section></div>';
   }
 
   var cstate = {}, TICK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 7.5 3 3 6-7"/></svg>';
