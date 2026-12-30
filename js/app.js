@@ -312,14 +312,14 @@
   }
 
   var prefill = null;
-  var P = S.place;
+  var PLACE = S.place;
   /* a new iframe is created for each view: changing src on the old one would add steps to the browser Back button */
   function showMap(view) {
     var box = $('#vframe'), fr = document.createElement('iframe');
-    box.innerHTML = '<p>The map did not load here.<br><a href="' + P.link + '" target="_blank" rel="noopener">Open it in Google Maps</a></p>';
-    fr.title = view === 'street' ? 'Street View near ' + P.name + ', Limerick' : 'Map: CURLEWA at ' + P.name + ', Limerick';
+    box.innerHTML = '<p>The map did not load here.<br><a href="' + PLACE.link + '" target="_blank" rel="noopener">Open it in Google Maps</a></p>';
+    fr.title = view === 'street' ? 'Street View near ' + PLACE.name + ', Limerick' : 'Map: CURLEWA at ' + PLACE.name + ', Limerick';
     fr.loading = 'lazy'; fr.allowFullscreen = true; fr.referrerPolicy = 'strict-origin-when-cross-origin';
-    fr.src = P[view];
+    fr.src = PLACE[view];
     box.appendChild(fr);
   }
   /* where a host page forbids embeds (e.g. a preview), remove the empty frame so the link under it shows */
@@ -335,7 +335,7 @@
       '<dl class="ways"><div><dt>Email</dt><dd><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></dd></div>' +
       (S.phone ? '<div><dt>Phone</dt><dd><a href="tel:' + esc(S.phone.replace(/[^+\d]/g, '')) + '">' + esc(S.phone) + '</a></dd></div>' : '') +
       '<div><dt>Instagram</dt><dd><a href="' + S.instagram + '" target="_blank" rel="noopener">@slanaline</a></dd></div>' +
-      '<div><dt>Find us</dt><dd><a href="#contact" data-tomap>' + esc(P.name) + ', Limerick</a></dd></div></dl>' +
+      '<div><dt>Find us</dt><dd><a href="#contact" data-tomap>' + esc(PLACE.name) + ', Limerick</a></dd></div></dl>' +
       '<div class="notes"><div><h3>Planning a custom piece?</h3><p class="p14">Tell us what you would like to make, the fabrics or colours you have in mind and when you need it. A little detail is a helpful starting point.</p></div>' +
       '<div><h3>About an existing order?</h3><p class="p14">Please include your order number in the message so we can understand your enquiry.</p></div></div></div>' +
       '<div><h2 class="t24">Send a message</h2><form class="form" id="cform" novalidate>' +
@@ -343,9 +343,9 @@
       '<label class="full">Topic<select name="topic" class="ph"><option value="">Select a topic</option>' + topics.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></label>' +
       '<label class="full">Message *<textarea name="message" required placeholder="How can we help?"></textarea><small style="display:block;margin-top:18px">Please do not include card or payment details.</small></label>' +
       '<div class="full"><button class="btn dark" type="submit">SEND MESSAGE</button><small style="display:block;margin-top:25px">* Required fields</small></div><div class="full" id="cout" role="status"></div></form></div></div>' +
-      '<section class="visit" id="visit"><div class="vinfo"><h2 class="t24">Find us in Limerick</h2><p class="addr"><b>' + esc(P.name) + '</b>' + P.address.map(function (l) { return '<br>' + esc(l); }).join('') + '</p>' +
-      '<dl class="hours">' + P.hours.map(function (h) { return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<a class="btn dark" href="' + P.directions + '" target="_blank" rel="noopener">Get directions</a></div>' +
+      '<section class="visit" id="visit"><div class="vinfo"><h2 class="t24">Find us in Limerick</h2><p class="addr"><b>' + esc(PLACE.name) + '</b>' + PLACE.address.map(function (l) { return '<br>' + esc(l); }).join('') + '</p>' +
+      '<dl class="hours">' + PLACE.hours.map(function (h) { return '<div><dt>' + esc(h[0]) + '</dt><dd>' + esc(h[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<a class="btn dark" href="' + PLACE.directions + '" target="_blank" rel="noopener">Get directions</a></div>' +
       '<div class="vmap"><div class="vtabs" role="group" aria-label="Map view"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="street" aria-pressed="false">Street View</button></div><div class="vframe" id="vframe"></div></div></section></div>';
     var f = $('#cform');
     showMap('map');
